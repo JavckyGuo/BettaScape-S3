@@ -64,7 +64,11 @@ python scripts/release.py --species betta-glow-base
 - `dist/BettaScape-S3-33867-<slug>-v<version>-Source.zip` 包含固件源码、鱼种资源和构建脚本。
 - `dist/SHA256SUMS-<slug>-v<version>.txt` 提供发布文件哈希。
 
-Betta Glow 原始斗鱼动画资源按其 MIT 许可证使用，许可证文本随源码包保留。
+## 来源与许可
+
+项目的鱼体、骨骼和渲染参考 Chase Lean 的 [Deskworlds / Bettascape](https://github.com/chaseleantj/deskworlds/tree/6c0676c400026191ac5aa0d95ca3976239c7658c/scenes/bettascape)，斗鱼资源来自 [clocteck/holocubic-betta-glow](https://github.com/clocteck/holocubic-betta-glow)。保留上游的[原始 MIT 许可](https://github.com/clocteck/holocubic-betta-glow/blob/main/package/LICENSE)，许可文本见 `assets/BETTA-GLOW-LICENSE.txt`。Deskworlds 和 Three.js 的许可文本分别保存在 `reference/deskworlds/LICENSE` 和 `reference/deskworlds/THREE-LICENSE`。
+
+应用将渲染姿势编码为 RGB565 帧包，设备固件负责实时游动和投喂控制。
 
 ## 新增主题与配色
 
