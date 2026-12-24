@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>BettaScape-S3 · 33867 一键烧录</title>
+<style>
+:root{color-scheme:dark;--bg:#080c16;--panel:#111927;--panel2:#151f30;--line:#26344a;--text:#edf3ff;--muted:#9aa9bf;--blue:#65a9ff;--cyan:#56dfdb;--green:#78e2b1;--red:#ff8d9a;--amber:#ffd17a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 16px 40px;background:radial-gradient(ellipse at 50% -20%,#1c3451 0%,#0c1525 44%,var(--bg) 78%);color:var(--text);font:15px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+main{width:min(100%,680px);margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:#dbeaff;font-weight:700;letter-spacing:.04em}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #49658a;border-radius:11px;background:linear-gradient(145deg,#203c63,#14243c);color:#ffe19c;font-size:18px;box-shadow:0 0 24px #4980c525}
+.brand small{display:block;margin-top:1px;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.12em}
+h1{margin:0;font-size:clamp(25px,5vw,34px);line-height:1.2;letter-spacing:-.025em}
+.lead{margin:10px 0 23px;color:var(--muted);font-size:14px}
+.card{border:1px solid var(--line);border-radius:19px;background:linear-gradient(155deg,#151f30f5,#0e1624f5);box-shadow:0 18px 55px #0005;overflow:hidden}
+.board{display:flex;align-items:flex-start;gap:14px;padding:20px 21px;border-bottom:1px solid var(--line)}
+.chip{flex:none;display:grid;place-items:center;width:43px;height:43px;border:1px solid #3b526e;border-radius:14px;background:#1b2b41;color:var(--cyan);font-size:21px}
+.board-copy{min-width:0;flex:1}
+.board-title{font-size:15px;font-weight:700}
+.board-sub{margin-top:3px;color:var(--muted);font-size:12.5px}
+.badge{flex:none;padding:5px 9px;border:1px solid #34465c;border-radius:99px;color:#b8c9df;background:#182438;font-size:11px;white-space:nowrap}
+.badge.ready{border-color:#286449;background:#11271f;color:var(--green)}
+.badge.error{border-color:#70404a;background:#30191e;color:var(--red)}
+.body{padding:20px 21px 21px}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:17px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #24334a;border-radius:12px;background:#101a29}
+.number{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:#234574;color:#d8eaff;font-weight:700;font-size:12px}
+.step strong{display:block;margin:0 0 3px;font-size:12.5px}
+.step span{display:block;color:var(--muted);font-size:11.5px;line-height:1.45}
+.warning{margin-bottom:17px;padding:12px 14px;border:1px solid #574932;border-radius:12px;background:#251f14;color:#e8d6ae;font-size:12.5px}
+.warning strong{color:var(--amber)}
+.files{border:1px solid #24334a;border-radius:13px;background:#0d1522;overflow:hidden}
+.files-head{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid #24334a;color:#dbe6f5;font-size:12.5px;font-weight:700}
+.files-head span:last-child{color:var(--muted);font-weight:500}
+.file-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid #1c293b;font-size:12px}
+.file-row:last-child{border-bottom:0}
+.file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e4edfa}
+.file-address,.file-size{color:var(--muted);font-variant-numeric:tabular-nums}
+.file-state{display:inline-flex;align-items:center;gap:5px;min-width:72px;color:var(--muted);font-size:11px}
+.file-state:before{content:"";width:6px;height:6px;border-radius:50%;background:#53647a}
+.file-state.ok{color:var(--green)}
+.file-state.ok:before{background:var(--green);box-shadow:0 0 7px #78e2b1aa}
+.file-state.fail{color:var(--red)}
+.file-state.fail:before{background:var(--red)}
+.controls{margin-top:18px}
+button{width:100%;min-height:51px;border:0;border-radius:13px;background:linear-gradient(110deg,#3d8ce8,#4f7df2);color:white;font:700 15px "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 9px 24px #327de844;transition:transform .15s,filter .15s,opacity .15s}
+button:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
+button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+button.busy{background:linear-gradient(110deg,#2d708d,#3974ba)}
+progress{display:block;width:100%;height:9px;margin:14px 0 7px;border:0;border-radius:99px;background:#1d2b3d;overflow:hidden}
+progress::-webkit-progress-bar{background:#1d2b3d;border-radius:99px}
+progress::-webkit-progress-value{border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .12s}
+progress::-moz-progress-bar{border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.progress-line{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.log{min-height:90px;max-height:180px;overflow:auto;margin-top:15px;padding:12px 13px;border:1px solid #202d40;border-radius:12px;background:#090f19;color:#afc1d9;font:12px/1.65 Consolas,"Cascadia Code",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.log .good{color:var(--green)}
+.log .bad{color:var(--red)}
+.log .note{color:var(--amber)}
+.footer{margin:14px 3px 0;color:#74839a;font-size:11px;text-align:center}
+@media(max-width:540px){body{padding:18px 11px 28px}.board{padding:16px}.body{padding:16px}.steps{grid-template-columns:1fr}.file-row{grid-template-columns:minmax(0,1fr) auto}.file-state{grid-column:1/-1}.files-head span:last-child{display:none}.badge{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="brand-mark">✦</div>
+    <div>BettaScape-S3<small>BETTASCAPE-S3 · LOCAL FLASHER</small></div>
+  </div>
+  <h1>BettaScape-S3 斗鱼固件</h1>
+  <p class="lead">BettaScape-S3 v@@RELEASE_VERSION@@ 正式固件 · 完全离线 · 无需安装程序</p>
+
+  <section class="card" aria-label="烧录工具">
+    <div class="board">
+      <div class="chip">▦</div>
+      <div class="board-copy">
+        <div class="board-title">Waveshare ESP32-S3-LCD-1.54</div>
+        <div class="board-sub">仅适用于 SKU 33867。全片擦除 Flash 后安装 BettaScape-S3 斗鱼固件与动画资源。</div>
+      </div>
+      <span class="badge" id="readyBadge">正在校验</span>
+    </div>
+    <div class="body">
+      <div class="steps">
+        <div class="step"><span class="number">1</span><div><strong>连接设备</strong><span>使用可传数据的 USB 线连接 33867，关闭占用串口的程序。</span></div></div>
+        <div class="step"><span class="number">2</span><div><strong>选择串口并开始</strong><span>点下方按钮，在浏览器弹窗中选择开发板对应的 USB 串口。</span></div></div>
+      </div>
+      <div class="warning"><strong>烧录前请先备份。</strong>确认后将清空整片 16 MiB Flash，包括 NVS、Wi-Fi 设置、斗鱼配色、敲击投喂设置及其他存档。此操作无法撤销。</div>
+
+      <div class="files">
+        <div class="files-head"><span>本次写入内容</span><span id="firmwareMeta">校验中…</span></div>
+        <div id="fileList"></div>
+      </div>
+
+      <div class="controls">
+        <button id="flashButton" type="button" disabled>正在准备本地烧录资源…</button>
+        <progress id="progress" value="0" max="100"></progress>
+        <div class="progress-line"><span id="progressText">等待资源校验</span><span id="progressPercent">0%</span></div>
+      </div>
+      <div class="log" id="log" role="log" aria-live="polite">正在加载内置烧录库和固件…</div>
+    </div>
+  </section>
+  <div class="footer">资源与校验信息来自本地正式发布包，不会发送到网络。</div>
+</main>
+
+<script type="module">
+const PACK = @@INLINE_ASSETS_JSON@@;
+
+const EXPECTED_FILES = [
+  ["bootloader.bin", 0x0000],
+  ["partitions.bin", 0x8000],
+  ["boot_app0.bin", 0xE000],
+  ["firmware.bin", 0x10000],
+  ["bettascape.bin", 0x310000]
+];
+
+const $ = (id) => document.getElementById(id);
+const button = $("flashButton");
+const badge = $("readyBadge");
+const logBox = $("log");
+const progress = $("progress");
+const progressText = $("progressText");
+const progressPercent = $("progressPercent");
+const fileList = $("fileList");
+let ready = false;
+let loaderApi = null;
+let images = [];
+
+function addLog(message, kind) {
+  const row = document.createElement("div");
+  if (kind) row.className = kind;
+  row.textContent = message;
+  logBox.appendChild(row);
+  while (logBox.children.length > 100) logBox.firstElementChild.remove();
+  logBox.scrollTop = logBox.scrollHeight;
+}
+
+function setBadge(label, kind) {
+  badge.textContent = label;
+  badge.className = "badge" + (kind ? " " + kind : "");
+}
+
+function setProgress(value, label) {
+  const bounded = Math.max(0, Math.min(100, value));
+  progress.value = bounded;
+  progressPercent.textContent = Math.round(bounded) + "%";
+  if (label) progressText.textContent = label;
+}
+
+function formatBytes(bytes) {
+  if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + " MiB";
+  return (bytes / 1024).toFixed(1) + " KiB";
+}
+
+function chunksToString(chunks) {
+  return chunks.join("");
+}
+
+function decodeBase64(text) {
+  const raw = atob(text);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes;
+}
+
+function bytesToBinaryString(bytes) {
+  const chunkSize = 0x8000;
+  const parts = [];
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    parts.push(String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + chunkSize, bytes.length))));
+  }
+  return parts.join("");
+}
+
+async function gunzipBase64(chunks) {
+  const compressed = decodeBase64(chunksToString(chunks));
+  const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+async function sha256Hex(bytes) {
+  if (!crypto.subtle) throw new Error("当前浏览器没有可用的 SHA-256 校验接口，请使用最新版 Chrome 或 Edge。");
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (v) => v.toString(16).padStart(2, "0")).join("");
+}
+
+function renderFiles() {
+  fileList.replaceChildren();
+  for (const [name, offset] of EXPECTED_FILES) {
+    const meta = PACK.manifest.images[name];
+    const row = document.createElement("div");
+    row.className = "file-row";
+    row.innerHTML =
+      '<span class="file-name"></span><span class="file-address"></span><span class="file-state">待校验</span>';
+    row.querySelector(".file-name").textContent = name;
+    row.querySelector(".file-address").textContent = "0x" + offset.toString(16).toUpperCase();
+    row.dataset.name = name;
+    if (!meta || meta.offset !== offset) {
+      row.querySelector(".file-state").textContent = "清单错误";
+      row.querySelector(".file-state").className = "file-state fail";
+    }
+    fileList.appendChild(row);
+  }
+}
+
+function setFileState(name, text, kind) {
+  const row = Array.from(fileList.children).find((item) => item.dataset.name === name);
+  if (!row) return;
+  const state = row.querySelector(".file-state");
+  state.textContent = text;
+  state.className = "file-state" + (kind ? " " + kind : "");
+}
+
+function describeError(error) {
+  if (!error) return "未知错误";
+  if (error.name === "NotFoundError") return "没有选择串口，操作已取消。";
+  if (error.name === "SecurityError") return "浏览器未授予串口权限，请重新点击烧录并选择串口。";
+  if (error.name === "NetworkError") return "串口无法打开或已被其他程序占用，请关闭串口监视器后重试。";
+  if (error.name === "InvalidStateError") return "串口状态异常，请拔插 USB 线后重试。";
+  return error.message || String(error);
+}
+
+async function loadEngine() {
+  const sdkBytes = await gunzipBase64(PACK.esptoolJs);
+  const sdkUrl = URL.createObjectURL(new Blob([sdkBytes], { type: "text/javascript" }));
+  try {
+    const module = await import(sdkUrl);
+    if (!module.ESPLoader || !module.Transport) throw new Error("内置烧录库接口不完整。");
+    loaderApi = { ESPLoader: module.ESPLoader, Transport: module.Transport };
+  } finally {
+    URL.revokeObjectURL(sdkUrl);
+    PACK.esptoolJs = [];
+  }
+}
+
+async function loadFirmware() {
+  const manifest = PACK.manifest;
+  if (!/^\d+\.\d+\.\d+$/.test(manifest.version) || manifest.sku !== 33867) {
+    throw new Error("固件清单版本或目标板型号不匹配。");
+  }
+  const totalExpected = EXPECTED_FILES.reduce((sum, [name]) => sum + manifest.images[name].bytes, 0);
+  if (totalExpected !== PACK.totalBytes) throw new Error("固件镜像总长度与内嵌资源清单不一致。");
+
+  images = [];
+  for (const [name, offset] of EXPECTED_FILES) {
+    const meta = manifest.images[name];
+    if (!meta || meta.offset !== offset || !Number.isInteger(meta.bytes) || meta.bytes <= 0) {
+      setFileState(name, "清单错误", "fail");
+      throw new Error(name + " 的地址或长度与正式版本不符。");
+    }
+    const bytes = await gunzipBase64(PACK.images[name]);
+    if (bytes.byteLength !== meta.bytes) {
+      setFileState(name, "长度错误", "fail");
+      throw new Error(name + " 的解压长度不匹配。");
+    }
+    const digest = await sha256Hex(bytes);
+    if (digest !== meta.sha256) {
+      setFileState(name, "校验失败", "fail");
+      throw new Error(name + " 的 SHA-256 校验失败。");
+    }
+    images.push({ name, address: meta.offset, bytes, length: bytes.byteLength });
+    setFileState(name, formatBytes(bytes.byteLength), "ok");
+    PACK.images[name] = [];
+  }
+  $("firmwareMeta").textContent = "v" + manifest.version + " · " + formatBytes(totalExpected);
+}
+
+async function initialize() {
+  renderFiles();
+  if (!("serial" in navigator)) {
+    throw new Error("当前浏览器不支持 Web Serial，请使用桌面版 Chrome 或 Edge。");
+  }
+  if (typeof DecompressionStream !== "function") {
+    throw new Error("当前浏览器不支持本地资源解压，请升级 Chrome 或 Edge。");
+  }
+  setProgress(0, "正在校验正式固件");
+  await Promise.all([loadEngine(), loadFirmware()]);
+  ready = true;
+  setBadge("资源已就绪", "ready");
+  button.disabled = false;
+  button.textContent = "选择串口，擦除并烧录";
+  setProgress(0, "等待连接设备");
+  logBox.textContent = "";
+  addLog("v" + PACK.manifest.version + " 固件、五个镜像地址与 SHA-256 全部校验通过。", "good");
+  addLog("离线烧录库已加载。连接 33867 后点击上方按钮。");
+}
+
+async function startFlash() {
+  if (!ready || !loaderApi) return;
+  if (!("serial" in navigator)) {
+    addLog("当前浏览器不支持 Web Serial。请使用桌面版 Chrome 或 Edge。", "bad");
+    return;
+  }
+
+  button.disabled = true;
+  button.classList.add("busy");
+  button.textContent = "正在连接设备…";
+  setProgress(0, "等待串口授权");
+  let transport = null;
+  let resetCompleted = false;
+  try {
+    const port = await navigator.serial.requestPort();
+    addLog("正在打开 USB 串口，速率 460800。");
+    transport = new loaderApi.Transport(port, true);
+    const loader = new loaderApi.ESPLoader({
+      transport,
+      baudrate: 460800,
+      terminal: {
+        clean() {},
+        writeLine(message) { if (message) addLog(String(message)); },
+        write(message) { if (message) addLog(String(message)); }
+      }
+    });
+
+    setProgress(0, "正在识别芯片");
+    const chipName = await loader.main();
+    addLog("已连接芯片：" + chipName, "good");
+    if (!String(chipName).toUpperCase().includes("ESP32-S3")) {
+      throw new Error("检测到 " + chipName + "。本固件只适用于 ESP32-S3。");
+    }
+    // esptool-js skips eraseAll without its RAM stub. Never fall back to partial erasure.
+    if (loader.IS_STUB !== true) throw new Error("全片擦除程序未启动，已停止烧录。");
+    const confirmed = window.confirm(
+      "已检测到 ESP32-S3。请再次确认 USB 连接的是 Waveshare 33867。\n\n将先清空整片 Flash，再写入 BettaScape-S3 固件和斗鱼动画资源。NVS、Wi-Fi 设置、斗鱼配色、敲击投喂设置和所有存档都会丢失。已备份并继续烧录吗？"
+    );
+    if (!confirmed) {
+      addLog("已取消烧录，未擦除或写入 Flash。");
+      setProgress(0, "已取消");
+      return;
+    }
+
+    addLog("开始全片擦除，随后写入五个镜像。请保持 USB 连接。");
+    button.textContent = "正在烧录，请勿断开 USB…";
+    setProgress(0, "正在擦除整片 Flash");
+    const totalBytes = images.reduce((sum, image) => sum + image.length, 0);
+    const writtenBefore = [];
+    let accumulated = 0;
+    for (const image of images) {
+      writtenBefore.push(accumulated);
+      accumulated += image.length;
+    }
+    let lastFileIndex = -1;
+    const flashFiles = images.map((image) => ({
+      data: bytesToBinaryString(image.bytes),
+      address: image.address
+    }));
+
+    await loader.writeFlash({
+      fileArray: flashFiles,
+      flashSize: "16MB",
+      flashMode: "dio",
+      flashFreq: "keep",
+      eraseAll: true,
+      compress: true,
+      reportProgress(fileIndex, written, total) {
+        const index = Math.max(0, Math.min(images.length - 1, Number(fileIndex) || 0));
+        if (index !== lastFileIndex) {
+          lastFileIndex = index;
+          addLog("写入 " + images[index].name + " 到 0x" + images[index].address.toString(16).toUpperCase() + "。");
+        }
+        const ratio = Math.max(0, Math.min(1, (Number(written) || 0) / (Number(total) || 1)));
+        const overall = writtenBefore[index] + ratio * images[index].length;
+        setProgress((overall / totalBytes) * 100, "正在写入 " + images[index].name);
+      }
+    });
+
+    setProgress(99, "正在重启设备");
+    await loader.hardReset();
+    resetCompleted = true;
+    images.forEach((image) => { image.bytes = null; });
+    try { await transport.disconnect(); } catch (_) {}
+    transport = null;
+    setProgress(100, "烧录完成，设备已复位");
+    setBadge("烧录成功", "ready");
+    button.textContent = "烧录完成";
+    addLog("五个镜像写入完成，设备已复位。", "good");
+    addLog("等待设备启动后检查斗鱼画面、六种配色和手机控制页。", "good");
+  } catch (error) {
+    if (error && error.name === "NotFoundError") {
+      setProgress(0, "未选择串口");
+      addLog(describeError(error));
+    } else {
+      setBadge("烧录未完成", "error");
+      setProgress(0, "烧录失败");
+      addLog("烧录失败：" + describeError(error), "bad");
+      addLog("检查 USB 数据线和端口占用。如无法自动进入下载模式，可按住 BOOT 后重试。", "note");
+    }
+  } finally {
+    if (transport) {
+      try { await transport.disconnect(); } catch (_) {}
+    }
+    button.classList.remove("busy");
+    if (!resetCompleted) {
+      button.disabled = !ready;
+      button.textContent = "重新选择串口并烧录";
+    }
+  }
+}
+
+button.addEventListener("click", startFlash);
+initialize().catch((error) => {
+  setBadge("资源校验失败", "error");
+  button.disabled = true;
+  button.textContent = "暂不可烧录";
+  setProgress(0, "检查文件");
+  logBox.textContent = "";
+  addLog(describeError(error), "bad");
+  addLog("请使用随 v@@RELEASE_VERSION@@ 正式版生成的完整 HTML 文件。", "note");
+});
+</script>
+</body>
+</html>
+

@@ -1,0 +1,26 @@
+# PlatformIO and local Python environments
+.pio/
+.fish-tools/
+.flash-tools/
+__pycache__/
+*.py[cod]
+
+# Generated release bundles
+/dist/
+
+# Unpublished species drafts
+/species-packs/.drafts/
+
+# Local verification and generated 3D bake outputs
+/verification/
+
+# Local browser-test profiles and generated test results
+/test/results/
+
+# Compiled firmware outputs
+/firmware/*.bin
+/firmware/*.elf
+/firmware/*.map
+
+# Local historical snapshot
+/backup/

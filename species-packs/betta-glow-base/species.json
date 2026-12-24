@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "slug": "betta-glow-base",
+  "displayName": "Betta Glow Base",
+  "classification": {
+    "biologicalSpecies": {
+      "name": null,
+      "confidence": 0.0,
+      "evidence": "not independently identified"
+    },
+    "ornamentalType": {
+      "name": null,
+      "confidence": 0.0,
+      "evidence": "not independently identified"
+    }
+  },
+  "habits": {
+    "status": "unresearched",
+    "sources": []
+  },
+  "animation": {
+    "frameCount": 168,
+    "format": "bettascape-rgb565-strips-v1"
+  },
+  "source": {
+    "kind": "imported-existing-pack",
+    "file": "reef.pack"
+  },
+  "files": {
+    "animation": "fish.pack"
+  },
+  "sha256": {
+    "fishPack": "0e2af9912d1b36c49ac8f173731d3df0f45466ea0d1baaceb3175cef136065f8"
+  }
+}

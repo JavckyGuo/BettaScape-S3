@@ -1,0 +1,14 @@
+{
+  "species": "betta-glow-base",
+  "displayName": "Betta Glow Base",
+  "fps": 30,
+  "durationSeconds": 9.0,
+  "paletteIndex": 0,
+  "feedingPreviewAtSeconds": 4.0,
+  "requiresUserConfirmation": true,
+  "files": {
+    "still": "still.png",
+    "gif": "swim-feed.gif",
+    "video": "swim-feed.mp4"
+  }
+}

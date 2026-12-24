@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131b">
+<title>BettaScape-S3 · 斗鱼控制</title>
+<style>
+:root{color-scheme:dark;--bg:#07131b;--card:#10212b;--line:#203944;--text:#eaf4f5;--muted:#8ea7ad;--accent:#ff9a72;--gold:#f4d79b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#173742 0,#07131b 58%);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100%,560px);margin:auto;padding:20px 16px 34px}header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 17px}h1{font-size:22px;letter-spacing:.04em;margin:0}header small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.status{border:1px solid #31505b;border-radius:30px;padding:5px 10px;color:#aee7ce;font-size:11px}
+section{background:linear-gradient(145deg,#122630,#0d1d26);border:1px solid var(--line);border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 12px 28px #0002}h2{margin:0 0 12px;font-size:15px;letter-spacing:.04em}.muted{color:var(--muted);font-size:12px}
+.fish{width:100%;aspect-ratio:16/7;border-radius:12px;background:radial-gradient(ellipse at 50% 55%,#193e45 0,#0a1c25 65%,#08151d 100%);display:grid;place-items:center;overflow:hidden;position:relative}.fish:before,.fish:after{content:"";position:absolute;width:2px;height:2px;border-radius:50%;background:#a6e7e4;box-shadow:37px 24px #638b91,-44px -21px #638b91,76px -28px #345c64,-75px 30px #345c64,116px 19px #345c64,-125px -32px #345c64;opacity:.35}.fish:after{transform:translate(-13px,14px);opacity:.18}
+.fish-name{position:absolute;left:12px;top:10px;color:#a7c1c6;font-size:11px;letter-spacing:.08em}.feed{width:100%;min-height:52px;border:0;border-radius:13px;margin-top:11px;background:linear-gradient(120deg,#ffc18c,#fb866d);color:#2b1712;font-size:17px;font-weight:750;letter-spacing:.06em;box-shadow:0 7px 18px #f1836930}.feed:active{transform:scale(.99)}
+.colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.color{min-height:42px;border:1px solid #34505a;border-radius:11px;background:#0a1b24;color:#cfdbde;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px}.color[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:#fff}.swatch{width:13px;height:13px;border-radius:50%;box-shadow:0 0 10px currentColor}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:43px;border-top:1px solid #1d333c}.row:first-of-type{border-top:0}.row label{font-size:13px}.row small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.slider{display:flex;align-items:center;gap:10px;width:58%;color:var(--gold);font-variant-numeric:tabular-nums}.slider input{width:100%;accent-color:var(--accent);height:30px}
+.choices{display:flex;gap:5px;align-items:center}.choices button,.adjust button{border:1px solid #29434d;background:#0a1921;color:#9bb1b6;border-radius:8px;min-width:33px;height:32px;padding:0 7px}.choices button.active,.adjust button.active{border-color:var(--accent);color:#fff;background:#38251f}.switch{border:1px solid #3a5158;background:#1d3037;color:#a9c1c6;border-radius:20px;padding:6px 12px;font-size:12px}.switch[aria-checked=true]{background:#28463e;color:#b6f0d0;border-color:#477b65}.adjust{display:flex;align-items:center;gap:6px}.adjust button{font-size:12px}.info{display:grid;grid-template-columns:1fr 1fr;gap:7px}.info div{padding:10px 11px;border-radius:10px;background:#0a1a23}.info b{display:block;font-size:13px;font-variant-numeric:tabular-nums}.info span{font-size:11px;color:var(--muted)}
+@media(max-width:370px){main{padding:16px 11px}.color{font-size:11px;gap:5px}.choices button{min-width:29px;padding:0 5px}.row label{font-size:12px}.slider{width:55%}}
+</style>
+<main>
+  <header><div><h1>BettaScape-S3</h1><small>斗鱼 · 独立固件控制台</small></div><span id="status" class="status">连接中</span></header>
+  <section aria-label="斗鱼互动"><div class="fish"><span id="fishName" class="fish-name">REEF · 珊瑚礁</span></div><button id="feed" class="feed">投喂鱼食</button></section>
+  <section><h2>斗鱼主题</h2><div class="colors themes" id="themes"></div><h2 class="color-heading">主题配色</h2><div class="colors" id="colors"></div></section>
+  <section><h2>游动与投喂</h2>
+    <div class="row"><label for="speed">鱼游速度</label><div class="slider"><input id="speed" type="range" min="65" max="150" step="5" value="100"><b id="speedText">1.00×</b></div></div>
+    <div class="row"><label for="portion">每次鱼食</label><div class="slider"><input id="portion" type="range" min="1" max="8" step="1" value="3"><b id="portionText">3 粒</b></div></div>
+  </section>
+  <section><h2>敲击与画面</h2>
+    <div class="row"><label>敲击投喂<small>PLUS 单击始终可以投喂</small></label><button id="tap" class="switch" role="switch" aria-checked="true">已开启</button></div>
+    <div class="row"><label>敲击灵敏度</label><div id="levels" class="choices"><button data-level="3">低</button><button data-level="4">中</button><button data-level="5">高</button><button data-level="6">很高</button><button data-level="7">最高</button></div></div>
+    <div class="row"><label>屏幕方向</label><div id="rotation" class="choices"><button data-angle="0">0°</button><button data-angle="90">90°</button><button data-angle="180">180°</button><button data-angle="270">270°</button></div></div>
+    <div class="row"><label>镜像显示</label><button id="mirror" class="switch" role="switch" aria-checked="true">开启</button></div>
+    <div class="row"><label>场景位置</label><div class="adjust"><button id="up">↑ 上移</button><span id="sceneY" class="muted">居中</span><button id="down">↓ 下移</button></div></div>
+  </section>
+  <section><h2>设备状态</h2><div class="info"><div><span>电池</span><b id="battery">读取中</b></div><div><span>敲击传感器</span><b id="imu">读取中</b></div><div><span>已投喂</span><b id="feeds">0 次</b></div><div><span>已吃鱼食</span><b id="eaten">0 粒</b></div></div></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let themes=[],busy=0,sequence=0,renderedTheme=-1;
+async function request(op,value){
+  busy++;
+  try{const r=await fetch('/api/control?op='+encodeURIComponent(op)+'&v='+value,{method:'POST',cache:'no-store'});if(!r.ok)throw Error(r.status);apply(await r.json())}
+  catch(e){$('status').textContent='连接中断';$('status').style.color='#ffac9e'}
+  finally{busy--}
+}
+function active(node,on){node.classList.toggle('active',on);node.setAttribute('aria-pressed',on)}
+function renderColors(themeId){
+  const theme=themes[themeId];if(!theme)return;
+  $('colors').replaceChildren(...theme.colors.map(color=>{
+    const button=document.createElement('button');button.className='color';button.dataset.color=color.id;
+    const swatch=document.createElement('i');swatch.className='swatch';swatch.style.cssText='color:'+color.swatch+';background:'+color.swatch;
+    button.append(swatch,document.createTextNode(color.name));button.onclick=()=>request('color',color.id);return button;
+  }));
+}
+function renderThemes(){
+  renderedTheme=-1;
+  $('themes').replaceChildren(...themes.map(theme=>{
+    const button=document.createElement('button');button.className='color theme';button.dataset.theme=theme.id;
+    button.append(document.createTextNode(theme.name));button.onclick=()=>request('theme',theme.id);return button;
+  }));
+}
+function apply(s){
+  $('status').textContent='已连接';$('status').style.color='#aee7ce';
+  if(s.theme!==renderedTheme){renderedTheme=s.theme;renderColors(s.theme)}
+  document.querySelectorAll('[data-theme]').forEach(b=>active(b,+b.dataset.theme===s.theme));
+  document.querySelectorAll('[data-color]').forEach(b=>active(b,+b.dataset.color===s.color));
+  const theme=themes[s.theme],color=theme&&theme.colors[s.color];
+  $('fishName').textContent=theme&&color?theme.name+' · '+color.name:'斗鱼主题';
+  if(document.activeElement!==$('speed')){$('speed').value=s.speed;$('speedText').textContent=(s.speed/100).toFixed(2)+'×'}
+  if(document.activeElement!==$('portion')){$('portion').value=s.portion;$('portionText').textContent=s.portion+' 粒'}
+  $('tap').setAttribute('aria-checked',s.tapEnabled);$('tap').textContent=s.tapEnabled?'已开启':'已关闭';
+  document.querySelectorAll('[data-level]').forEach(b=>active(b,+b.dataset.level===s.tapLevel));
+  document.querySelectorAll('[data-angle]').forEach(b=>active(b,+b.dataset.angle===s.rotation));
+  $('mirror').setAttribute('aria-checked',s.mirror);$('mirror').textContent=s.mirror?'开启':'关闭';
+  $('sceneY').textContent=s.sceneY===0?'居中':(s.sceneY<0?'上移 ':'下移 ')+Math.abs(s.sceneY)+' px';
+  $('up').disabled=s.sceneY<=-20;$('down').disabled=s.sceneY>=20;
+  $('battery').textContent=!s.batteryReady?'检测中':!s.batteryConnected?'未连接':s.batteryPercent+'% · '+(s.batteryMv/1000).toFixed(2)+' V'+(s.batteryCharging?' · 充电':'');
+  $('imu').textContent=s.imu?'在线 · '+s.tapCount+' 次敲击':'离线';
+  $('feeds').textContent=s.feeds+' 次';$('eaten').textContent=s.eaten+' 粒';
+}
+async function poll(){if(document.hidden||busy)return;const id=++sequence;try{const r=await fetch('/api/state',{cache:'no-store'});if(r.ok&&id===sequence)apply(await r.json())}catch(e){$('status').textContent='连接中断'}}
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>request('tapLevel',b.dataset.level));
+document.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>request('rotation',b.dataset.angle));
+$('feed').onclick=()=>request('feed',0);
+$('speed').oninput=e=>{$('speedText').textContent=(e.target.value/100).toFixed(2)+'×'};
+$('speed').onchange=e=>request('speed',e.target.value);
+$('portion').oninput=e=>{$('portionText').textContent=e.target.value+' 粒'};
+$('portion').onchange=e=>request('portion',e.target.value);
+$('tap').onclick=()=>request('tapEnabled',$('tap').getAttribute('aria-checked')==='true'?0:1);
+$('mirror').onclick=()=>request('mirror',$('mirror').getAttribute('aria-checked')==='true'?0:1);
+$('up').onclick=()=>request('sceneUp',0);$('down').onclick=()=>request('sceneDown',0);
+async function init(){try{const r=await fetch('/api/themes',{cache:'no-store'});if(!r.ok)throw Error(r.status);themes=(await r.json()).themes||[];renderThemes();await poll()}catch(e){$('status').textContent='连接中断'}}
+document.addEventListener('visibilitychange',poll);init();setInterval(poll,1000);
+</script>
+</html>

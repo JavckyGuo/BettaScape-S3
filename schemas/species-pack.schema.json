@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bettascape.local/schema/species-pack-v1.json",
+  "title": "BettaScape-S3 species package metadata",
+  "type": "object",
+  "required": ["schemaVersion", "slug", "displayName", "animation", "files", "sha256"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "displayName": {"type": "string", "minLength": 1},
+    "classification": {
+      "type": "object",
+      "required": ["biologicalSpecies", "ornamentalType"],
+      "properties": {
+        "biologicalSpecies": {"$ref": "#/$defs/classification"},
+        "ornamentalType": {"$ref": "#/$defs/classification"}
+      },
+      "additionalProperties": true
+    },
+    "habits": {
+      "type": "object",
+      "required": ["status", "sources"],
+      "properties": {
+        "status": {"enum": ["researched", "partially-researched", "unresearched"]},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}}
+      },
+      "additionalProperties": true
+    },
+    "animation": {
+      "type": "object",
+      "required": ["frameCount", "format"],
+      "properties": {
+        "frameCount": {"const": 168},
+        "format": {"const": "bettascape-rgb565-strips-v1"},
+        "canvas": {"type": "array", "prefixItems": [{"const": 256}, {"const": 180}], "minItems": 2, "maxItems": 2},
+        "origin": {"type": "array", "prefixItems": [{"type": "integer"}, {"type": "integer"}], "minItems": 2, "maxItems": 2},
+        "sourceModel": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "source": {"type": "object"},
+    "files": {
+      "type": "object",
+      "required": ["animation"],
+      "properties": {
+        "animation": {"const": "fish.pack"},
+        "poseFrames": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "sha256": {
+      "type": "object",
+      "required": ["fishPack"],
+      "properties": {"fishPack": {"type": "string", "pattern": "^[a-f0-9]{64}$"}},
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "classification": {
+      "type": "object",
+      "required": ["name", "confidence", "evidence"],
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "required": ["field", "title", "url"],
+      "properties": {
+        "field": {"type": "string"},
+        "title": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "accessedOn": {"type": "string", "format": "date"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,20 @@
+Third-party software notice
+
+This offline flasher bundles an ES module extracted from the user-provided
+CyberTank-Pro-3D one-click flasher page. It exposes the Espressif esptool-js
+ESPLoader and Transport APIs. The supplied page does not declare the
+esptool-js semantic version, so the source bundle is fixed by SHA-256:
+ac4fab0d5613f4ee784f62b666c03d3d94572d5aa9f8c52ac6fb704208a2c911.
+
+esptool-js
+Copyright (c) 2023 Espressif Systems (Shanghai) Co. Ltd.
+License: Apache-2.0
+https://github.com/espressif/esptool-js/blob/main/LICENSE
+
+Bundled pako
+Version indicated by the source bundle: 2.1.0
+License: MIT and zlib
+https://github.com/nodeca/pako/blob/master/LICENSE
+
+The generated HTML embeds a compressed copy of this bundle for offline use.
+

@@ -1,0 +1,32 @@
+{
+  "palettesPerTheme": 6,
+  "themes": [
+    {
+      "id": "cyber",
+      "name": "赛博主题",
+      "palettes": [
+        {"name": "电弧霓虹", "body": ["#041232", "#004AB0", "#00E6FF", "#D2FFFF"], "fins": ["#0E0528", "#360D96", "#DF1CFF", "#FFD9FA"]},
+        {"name": "紫毒脉冲", "body": ["#10052F", "#4A08B8", "#B300FF", "#F0D6FF"], "fins": ["#09280D", "#208330", "#BFFF00", "#F0FF77"]},
+        {"name": "赤曜熔芯", "body": ["#24040D", "#8F0B25", "#FF3523", "#FFDF78"], "fins": ["#1A0819", "#A91415", "#FF7712", "#FFF564"]},
+        {"name": "紫金焰", "body": ["#1D051C", "#840945", "#FF3451", "#FFB440"], "fins": ["#1A0837", "#6712AE", "#F929A3", "#FFD762"]},
+        {"name": "极光翠影", "body": ["#021824", "#006D66", "#00E1B2", "#D9FFDF"], "fins": ["#07113C", "#0C499A", "#2DFFC3", "#C8FF6D"]},
+        {"name": "幽蓝星海", "body": ["#030E28", "#143493", "#1EBDFF", "#CDF2FF"], "fins": ["#09082F", "#28218B", "#00D7FF", "#E7FFFF"]}
+      ]
+    },
+    {
+      "id": "thai",
+      "name": "泰国观赏主题",
+      "palettes": [
+        {"name": "奶霜白", "body": ["#5C4C3A", "#B4A28B", "#F2E7D2", "#FFFDF5"], "fins": ["#816F5A", "#D1BFA7", "#F7EED8", "#FFFFFF"]},
+        {"name": "暹罗绯红", "body": ["#26040B", "#850B1C", "#DB2035", "#FFB18A"], "fins": ["#2A050B", "#A50E22", "#F43B44", "#FFE1C2"]},
+        {"name": "芥末蓝金", "body": ["#071A30", "#11566E", "#2196A1", "#C5E2BC"], "fins": ["#2E2009", "#886317", "#D6B338", "#FFF0A0"]},
+        {"name": "铜金属", "body": ["#1B100A", "#593019", "#A8622C", "#F4CE83"], "fins": ["#24110B", "#7F421D", "#CB8546", "#FFE2AE"]},
+        {"name": "绿松辉光", "body": ["#062629", "#087A7C", "#23C7B7", "#D6FFF0"], "fins": ["#051C27", "#064F74", "#18A8D4", "#D0F7FF"]},
+        {"name": "冰蓝蝶翼纹", "body": ["#04122F", "#063E96", "#1870D7", "#B6D5FF"], "fins": ["#030B23", "#092E6B", "#2057A7", "#D2E9FF"], "pattern": "butterfly"}
+      ]
+    }
+  ],
+  "masks": [
+    {"id": "butterfly-edge", "color": "#ECF7FF", "shape": "fin-edge", "tailStart": 0.60, "edgeRadius": 2}
+  ]
+}
