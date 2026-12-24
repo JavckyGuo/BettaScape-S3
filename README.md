@@ -1,6 +1,12 @@
-# BettaScape-S3
+# BettaScape-S3｜赛博斗鱼固件
 
-Waveshare ESP32-S3-LCD-1.54, SKU 33867 的独立斗鱼固件。设备启动后直接进入斗鱼画面，手机连接设备 Wi-Fi 后可打开控制页。
+BettaScape-S3 是面向 Waveshare ESP32-S3-LCD-1.54（SKU 33867）的赛博斗鱼项目，也是一款可互动的电子斗鱼展示屏固件。设备启动后显示斗鱼动画，手机连接设备 Wi-Fi 后可以切换主题和配色，并通过投喂交互控制鱼的动作。适合搜索赛博斗鱼、电子斗鱼、ESP32-S3 斗鱼屏和斗鱼电子宠物的用户。
+
+## 动画演示
+
+[![赛博斗鱼游动与投喂 GIF 演示](species-packs/betta-glow-base/preview/swim-feed.gif)](species-packs/betta-glow-base/preview/swim-feed.mp4)
+
+[打开 MP4 视频演示](species-packs/betta-glow-base/preview/swim-feed.mp4)
 
 ## 一键烧录
 
